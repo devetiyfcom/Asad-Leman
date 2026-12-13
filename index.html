@@ -74,7 +74,7 @@ a{color:inherit;text-decoration:none}
 .env .cardwrap .card{position:absolute;left:14%;width:72%;height:calc(var(--W)*.95);top:calc(var(--W)*1.25);visibility:hidden;
   border-radius:6px;background:linear-gradient(180deg,#fcfaf7,#f4efea);box-shadow:0 6px 22px rgba(110,90,80,.25);
   display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--W)*.09);
-  transition:transform 1.3s cubic-bezier(.45,.05,.2,1)}
+  transition:transform 1.9s cubic-bezier(.4,0,.15,1),visibility 0s linear 1.1s}
 .card .face{position:absolute;inset:8px;border:1px solid rgba(185,139,128,.45);border-radius:3px;display:flex;flex-direction:column;
   align-items:center;padding-top:calc(var(--W)*.07);text-align:center;transition:opacity .5s ease}
 .card .face small{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);font-weight:600}
@@ -93,17 +93,17 @@ a{color:inherit;text-decoration:none}
 .go1 .hint{opacity:0;animation:none}
 .go1 .env{animation:none}
 .go1 .seal{transform:scale(1.35) rotate(-10deg);opacity:0;pointer-events:none}
-.go1 .flapC{transform:rotateX(90deg);opacity:0;transition:transform .6s ease-in .35s,opacity 0s .95s}
-.go1 .flapO{opacity:1;transform:rotateX(0deg);transition:transform .75s cubic-bezier(.2,.8,.3,1) .95s,opacity 0s .95s}
+.go1 .flapC{transform:rotateX(90deg);opacity:0;transition:transform .8s cubic-bezier(.45,0,.7,1) .2s,opacity 0s 1s}
+.go1 .flapO{opacity:1;transform:rotateX(0deg);transition:transform 1.1s cubic-bezier(.25,.6,.2,1) 1s,opacity 0s 1s}
 .go1 .env .cardwrap .card{visibility:visible}
 .go2 .env .cardwrap .card{transform:translateY(calc(var(--W)*-1.0))}
-.go3 .env,.go3 .tag{opacity:0;transform:translateY(40px) scale(.94);transition:opacity .9s ease,transform .9s ease}
+.go3 .env,.go3 .tag{opacity:0;transform:translateY(30px) scale(.96);transition:opacity 1.5s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.4,0,.2,1)}
 #bigcard{position:fixed;z-index:60;border-radius:6px;background:linear-gradient(180deg,#fdfbf8,#f6f1ec);box-shadow:0 6px 30px rgba(110,90,80,.22);
-  transition:left 1.3s cubic-bezier(.65,0,.25,1),top 1.3s cubic-bezier(.65,0,.25,1),width 1.3s cubic-bezier(.65,0,.25,1),height 1.3s cubic-bezier(.65,0,.25,1),border-radius 1.3s,opacity .9s ease,box-shadow 1.3s}
+  transition:left 1.8s cubic-bezier(.5,0,.15,1),top 1.8s cubic-bezier(.5,0,.15,1),width 1.8s cubic-bezier(.5,0,.15,1),height 1.8s cubic-bezier(.5,0,.15,1),border-radius 1.8s,opacity 1.3s ease,box-shadow 1.8s}
 body.open #scene{pointer-events:none}
 
 /* ---------- page ---------- */
-#page{position:relative;z-index:5;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease .5s,transform 2.4s cubic-bezier(.2,.7,.2,1) .2s}
+#page{position:relative;z-index:5;opacity:0;transform:scale(1.04);transition:opacity 2s cubic-bezier(.4,0,.2,1) .3s,transform 2.8s cubic-bezier(.2,.7,.2,1) .2s}
 body.open #page{opacity:1;transform:none}
 section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:64px 15% 56px;position:relative}
@@ -440,14 +440,14 @@ body.open #petals{opacity:1}
   function open(){
     if(opened)return;opened=true;startMusic();
     scene.classList.add('go1');
-    setTimeout(function(){scene.classList.add('go2')},1500);
-    setTimeout(expand,3000);
+    setTimeout(function(){scene.classList.add('go2')},1700);
+    setTimeout(expand,3500);
   }
   function expand(){
     var card=document.getElementById('card'),r=card.getBoundingClientRect();
     var big=document.createElement('div');big.id='bigcard';
     big.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
-    big.innerHTML='<div class="face" style="position:absolute;inset:8px;border:1px solid rgba(185,139,128,.45);border-radius:3px;transition:opacity .5s"></div>';
+    big.innerHTML='<div class="face" style="position:absolute;inset:8px;border:1px solid rgba(185,139,128,.45);border-radius:3px;transition:opacity .8s ease"></div>';
     document.body.appendChild(big);
     card.style.visibility='hidden';
     scene.classList.add('go3');
@@ -455,12 +455,12 @@ body.open #petals{opacity:1}
     var cw=Math.min(window.innerWidth,480);
     big.style.left=((window.innerWidth-cw)/2)+'px';big.style.top='0px';big.style.width=cw+'px';big.style.height=window.innerHeight+'px';
     big.style.borderRadius='0';big.style.boxShadow='none';
-    setTimeout(function(){big.firstChild.style.opacity=0},700);
+    setTimeout(function(){big.firstChild.style.opacity=0},1000);
     setTimeout(function(){
       body.classList.add('open');body.classList.remove('locked');window.scrollTo(0,0);watch();
       big.style.opacity=0;
-    },1300);
-    setTimeout(function(){big.remove();scene.style.display='none'},2400);
+    },1600);
+    setTimeout(function(){big.remove();scene.style.display='none'},3200);
   }
 
   /* music: starts on the envelope tap, toggle button after opening */
