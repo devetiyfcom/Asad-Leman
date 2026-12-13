@@ -391,13 +391,13 @@ body.open #petals{opacity:1}
   /* letters appear one by one */
   (function(){
     var plan=[
-      ['.hero',1.4,[['.label',38],['.n',140],['.amp',140],['.dateline b',110],['.sub',90]]],
+      ['.hero',.8,[['.label',38],['.n',140],['.amp',140],['.dateline b',110],['.sub',90]]],
       ['.date',.25,[['.label',45]]],
       ['.venue',.25,[['.label',45],['h2',70],['.hall',60],['.addr',40]]],
       ['.msg',.3,[['.label',32],['h2',70],['p',17],['.sign',90]]]
     ];
     plan.forEach(function(sec){
-      var root=document.querySelector('section'+sec[0]);if(!root)return;var run=sec[1];var K=1.9;
+      var root=document.querySelector('section'+sec[0]);if(!root)return;var run=sec[1];var K=(sec[0]=='.hero')?4.5:1.9;
       sec[2].forEach(function(it){
         root.querySelectorAll(it[0]).forEach(function(el){
           var txt=el.textContent.replace(/\s+/g,' ').trim();if(!txt)return;
@@ -466,9 +466,9 @@ body.open #petals{opacity:1}
     big.style.borderRadius='0';big.style.boxShadow='none';
     setTimeout(function(){
       body.classList.add('open');body.classList.remove('locked');window.scrollTo(0,0);watch();
-    },800);
-    setTimeout(function(){big.style.opacity=0},1500);
-    setTimeout(function(){big.remove();scene.style.display='none'},3800);
+    },200);
+    setTimeout(function(){big.style.opacity=0},500);
+    setTimeout(function(){big.remove();scene.style.display='none'},3000);
   }
 
   /* music: starts on the envelope tap, toggle button after opening */
